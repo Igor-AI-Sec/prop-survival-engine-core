@@ -41,7 +41,7 @@ Earlier private validation of the larger project reported **500 PURE500 passes**
 
 Those results are historical evidence for the larger private source, **not test results for this extracted Core repository**. The current Core revision passed its **full repository pytest suite: 526 passed, 0 failed, 0 skipped, 0 errors** on Linux with Python 3.13.17 and pytest 9.2.0. This includes **26 focused offline regression tests** for journal-write failures, Decimal fingerprints, order quantities, in-memory journal isolation and exact rational risk targets. Those 26 regressions had also passed separately on Python 3.12.7. The 526 current-revision results are independent of, and must not be added to, the historical 606 passes. Package installation, wheel builds and wider platform compatibility remain unverified. See [Release status](RELEASE_STATUS.md) for the scope and limits.
 
-The included tests can write temporary files, and one reproducibility test launches local Python child processes. There is no CI workflow, OS network sandbox or firewall provided here. Running pytest alone does not isolate the network, so review the code and run it in an environment you control.
+The included tests can write temporary files, and one reproducibility test launches local Python child processes. A GitHub Actions workflow runs the pytest suite and the synthetic example on Python 3.11, 3.12 and 3.13 for pull requests and pushes to `main`. It installs pytest only, not the package, so it says nothing about installation or wheel builds. There is no OS network sandbox or firewall provided here. Running pytest alone does not isolate the network, so review the code and run it in an environment you control.
 
 ## License and security
 
